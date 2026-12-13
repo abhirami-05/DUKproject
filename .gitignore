@@ -34,3 +34,8 @@ yarn-error.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local datasets and generated test files
+input/
+outputs/
+outputs_opengraph/test_*.json

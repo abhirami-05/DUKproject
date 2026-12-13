@@ -1,0 +1,97 @@
+{
+  "schema": {
+    "name": "IdentityAwareNetworkGraph",
+    "display_name": "Identity-Aware Network Graph",
+    "version": "v0.1.0",
+    "namespace": "IAG"
+  },
+  "node_kinds": [
+    {
+      "name": "IAG_ADComputer",
+      "display_name": "AD Computer",
+      "description": "Active Directory computer parsed from the supplied SharpHound dataset.",
+      "is_display_kind": true,
+      "icon": "desktop",
+      "color": "#4776B4"
+    },
+    {
+      "name": "IAG_ADDomain",
+      "display_name": "AD Domain",
+      "description": "Active Directory domain represented in the supplied dataset.",
+      "is_display_kind": true,
+      "icon": "globe",
+      "color": "#536DFE"
+    },
+    {
+      "name": "IAG_NetworkHost",
+      "display_name": "Network Host",
+      "description": "Host represented in the network attack graph input.",
+      "is_display_kind": true,
+      "icon": "server",
+      "color": "#2E9D79"
+    },
+    {
+      "name": "IAG_CVE",
+      "display_name": "CVE",
+      "description": "Vulnerability record represented in the network attack graph input; presence does not by itself prove exploitation.",
+      "is_display_kind": true,
+      "icon": "bug",
+      "color": "#D97706"
+    },
+    {
+      "name": "IAG_Misconfiguration",
+      "display_name": "Misconfiguration",
+      "description": "Security misconfiguration record represented in the network attack graph input.",
+      "is_display_kind": true,
+      "icon": "triangle-exclamation",
+      "color": "#B45309"
+    }
+  ],
+  "relationship_kinds": [
+    {
+      "name": "IAG_MEMBER_OF_DOMAIN",
+      "description": "Associates an AD computer with its domain.",
+      "is_traversable": false
+    },
+    {
+      "name": "IAG_RUNS_ON",
+      "description": "Correlates an AD computer identity with a network host.",
+      "is_traversable": false
+    },
+    {
+      "name": "IAG_HOSTS_IDENTITY",
+      "description": "Reverse correlation edge from a network host to an AD computer identity.",
+      "is_traversable": true
+    },
+    {
+      "name": "IAG_ADJACENT_NETWORK",
+      "description": "Network adjacency relationship from the source network attack graph.",
+      "is_traversable": true
+    },
+    {
+      "name": "IAG_NETWORK",
+      "description": "Network relationship from the source network attack graph.",
+      "is_traversable": true
+    },
+    {
+      "name": "IAG_LOCAL",
+      "description": "Local relationship from the source network attack graph.",
+      "is_traversable": true
+    },
+    {
+      "name": "IAG_CONNECTED_TO",
+      "description": "Fallback connection relationship when the source edge has no connection label.",
+      "is_traversable": true
+    },
+    {
+      "name": "IAG_EXPOSES_IDENTITY_OF",
+      "description": "Inferred exposure relationship; must retain its inference evidence and provenance.",
+      "is_traversable": true
+    },
+    {
+      "name": "IAG_THREATENS_DOMAIN_CONTROLLER",
+      "description": "Inferred relationship indicating a potential threat to a domain controller; not proof of compromise.",
+      "is_traversable": true
+    }
+  ]
+}

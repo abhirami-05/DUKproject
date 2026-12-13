@@ -12,6 +12,7 @@ from scoring import CandidateScorer
 from correlator import EntityCorrelator
 from graph_fusion import GraphFusionEngine
 from bloodhound_exporter import BloodHoundExporter
+from opengraph_exporter import OpenGraphExporter
 from attack_inference import AttackInferenceEngine
 from reachability import ReachabilityAnalyzer, ComprehensivePathAnalyzer
 from experiment_runner import run_experiments
@@ -104,6 +105,15 @@ def main():
     inference_engine = AttackInferenceEngine(fused_graph)
     inference_results = inference_engine.infer_attack_paths()
     print(f"    - Inferred Attack Exposure Edges: {len(inference_results['inferred_edges'])}")
+
+    # Export the fused graph in the generic BloodHound OpenGraph ingest format.
+    # The extension schema is registered separately through OpenGraph Management.
+    og_exporter = OpenGraphExporter(fused_graph)
+    og_json_path = os.path.join(args.output, "opengraph_ingest.json")
+    og_payload = og_exporter.export_json(og_json_path)
+    print(f"    - OpenGraph nodes: {len(og_payload['graph']['nodes'])}")
+    print(f"    - OpenGraph edges: {len(og_payload['graph']['edges'])}")
+    print(f"    - Saved OpenGraph ingest payload to: {og_json_path}")
 
     # 9. Comprehensive Attack Path & Reachability Analysis
     print("[+] STEP 7: Computing ALL Possible Attack Paths (Sources -> Victims)...")
