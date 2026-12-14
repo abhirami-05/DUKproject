@@ -60,7 +60,7 @@ class OpenGraphExporter:
     @staticmethod
     def _bh_id(node_id):
         # Prefix all project IDs to avoid collisions with native BloodHound objects.
-        return "IAG::" + str(node_id)
+        return "IAG_" + str(node_id)
 
     def build_payload(self):
         nodes = []
