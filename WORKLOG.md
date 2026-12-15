@@ -9,3 +9,8 @@
 - 15-12-2026 10:49 : Uploaded opengraph_ingest.json; status Complete 
 - 15-12-2026 10:51 : Cypher checks done; results as expected 
 - 15-12-2026 10:51 : BloodHound ingest complete; Cypher checks verified (4 ADComputer, 1 RUNS_ON path, 3 unmatched) 
+- 15-12-2026 10:53 : Captured screenshots in screenshots folder 
+- 15-12-2026 10:58 : Screenshots taken: RUNS_ON path, unmatched, Docker, pipeline summary 
+- 15-12-2026 11:02 : Ran experiment_runner ablation (Exp1-4) on real data; results in experiment_results.json 
+- 15-12-2026 11:06 : Controlled test: 5 of 6 pass at default thresholds; T3 name+OS+SPN without DNS scores 0.30 so unmatched (ambiguous band unreachable) 
+- 15-12-2026 11:06 : Threshold 0.25 fixes T3 but T6 (DNS hit plus OS conflict 0.33) becomes ambiguous; no single threshold separates them 

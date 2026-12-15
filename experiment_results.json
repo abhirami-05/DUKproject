@@ -1,0 +1,36 @@
+{
+  "experiments": [
+    {
+      "experiment_id": "Exp1",
+      "experiment_name": "Hostname-Only Correlation",
+      "matched": 0,
+      "ambiguous": 2,
+      "unmatched": 2,
+      "execution_time_ms": 3.297
+    },
+    {
+      "experiment_id": "Exp2",
+      "experiment_name": "Hostname + DNS Correlation",
+      "matched": 1,
+      "ambiguous": 1,
+      "unmatched": 2,
+      "execution_time_ms": 3.78
+    },
+    {
+      "experiment_id": "Exp3",
+      "experiment_name": "Hostname + DNS + IP (No OS Penalty)",
+      "matched": 1,
+      "ambiguous": 3,
+      "unmatched": 0,
+      "execution_time_ms": 4.596
+    },
+    {
+      "experiment_id": "Exp4",
+      "experiment_name": "Multi-Evidence Confidence Scoring",
+      "matched": 1,
+      "ambiguous": 0,
+      "unmatched": 3,
+      "execution_time_ms": 4.059
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+config,case,expected,exp_host,best_host,score,actual,result
+default low=0.35,T1 exact DNS+name+OS,matched,H1,H1,1.0,matched,PASS
+default low=0.35,"T2 near-identical name, own DNS",matched,H2,H2,1.0,matched,PASS
+default low=0.35,"T3 name+OS+SPN, no DNS",ambiguous,H4,H4,0.3,unmatched,DIFF
+default low=0.35,T4 no counterpart,unmatched,-,H2,0.2289,unmatched,PASS
+default low=0.35,T5 Linux via DNS,matched,H3,H3,0.8094,matched,PASS
+default low=0.35,T6 DNS hit but OS conflict,unmatched,-,H3,0.3318,unmatched,PASS
+sensitivity low=0.25,T1 exact DNS+name+OS,matched,H1,H1,1.0,matched,PASS
+sensitivity low=0.25,"T2 near-identical name, own DNS",matched,H2,H2,1.0,matched,PASS
+sensitivity low=0.25,"T3 name+OS+SPN, no DNS",ambiguous,H4,H4,0.3,ambiguous,PASS
+sensitivity low=0.25,T4 no counterpart,unmatched,-,H2,0.2289,unmatched,PASS
+sensitivity low=0.25,T5 Linux via DNS,matched,H3,H3,0.8094,matched,PASS
+sensitivity low=0.25,T6 DNS hit but OS conflict,unmatched,-,H3,0.3318,ambiguous,DIFF
