@@ -5,3 +5,7 @@
 - 15-12-2026 10:40 : Fixed OpenGraph node ids in opengraph_exporter.py: IAG:: to IAG_ (colons unsupported); validate_og.py clean 
 - 15-12-2026 10:40 : Installed BloodHound CE (PostgreSQL backend) in C:\bh via docker compose; logged in 
 - 15-12-2026 10:40 : Got write access to GitHub repo (collaborator); pushed fixes 
+- 15-12-2026 10:46 : Uploaded schema to BloodHound OpenGraph Management 
+- 15-12-2026 10:49 : Uploaded opengraph_ingest.json; status Complete 
+- 15-12-2026 10:51 : Cypher checks done; results as expected 
+- 15-12-2026 10:51 : BloodHound ingest complete; Cypher checks verified (4 ADComputer, 1 RUNS_ON path, 3 unmatched) 
